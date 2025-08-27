@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Adoption</title>
+    <link rel="stylesheet" href="adoptstyle.css">
+</head>
+
+<body>
+    <div class="adopttext">
+        <h1>Adopt a Dog</h1>
+    </div>
+    
+    <div class="adoption-container">
+        <div class="dog-container" id="dog1">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog1.img.jpg" alt="Dog 1">
+            <p>Age: 2 years</p>
+            <button class="adopt-btn" onclick="showForm(1)">Adopt</button>
+            <div class="form-container" id="form1">
+                <input type="text" placeholder="Enter your name" id="name1"><br>
+                <input type="text" placeholder="Enter your address" id="address1"><br>
+                <button onclick="submitForm(1)">Submit</button>
+            </div>
+        </div>
+
+        <div class="dog-container" id="dog2">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog_img2.webp" alt="Dog 2">
+            <p>Age: 3 years</p>
+            <button class="adopt-btn" onclick="showForm(2)">Adopt</button>
+            <div class="form-container" id="form2">
+                <input type="text" placeholder="Enter your name" id="name2"><br>
+                <input type="text" placeholder="Enter your address" id="address2"><br>
+                <button onclick="submitForm(2)">Submit</button>
+            </div>
+        </div>
+
+        <div class="dog-container" id="dog3">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog_img3.jpg" alt="Dog 3">
+            <p>Age: 3 year</p>
+            <button class="adopt-btn" onclick="showForm(3)">Adopt</button>
+            <div class="form-container" id="form3">
+                <input type="text" placeholder="Enter your name" id="name3"><br>
+                <input type="text" placeholder="Enter your address" id="address3"><br>
+                <button onclick="submitForm(3)">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="adoption-container">
+        <div class="dog-container" id="dog4">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog_img4.jpg" alt="Dog 4">
+            <p>Age: 2 years</p>
+            <button class="adopt-btn" onclick="showForm(4)">Adopt</button>
+            <div class="form-container" id="form4">
+                <input type="text" placeholder="Enter your name" id="name4"><br>
+                <input type="text" placeholder="Enter your address" id="address4"><br>
+                <button onclick="submitForm(4)">Submit</button>
+            </div>
+        </div>
+
+        <div class="dog-container" id="dog5">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog_img5.jpg" alt="Dog 5">
+            <p>Age: 4 years</p>
+            <button class="adopt-btn" onclick="showForm(5)">Adopt</button>
+            <div class="form-container" id="form5">
+                <input type="text" placeholder="Enter your name" id="name5"><br>
+                <input type="text" placeholder="Enter your address" id="address5"><br>
+                <button onclick="submitForm(5)">Submit</button>
+            </div>
+        </div>
+
+        <div class="dog-container" id="dog6">
+            <img src="C:\Users\Mahes\Desktop\SKCET DOC\1st year\Project_img\dog_img6.jpg" alt="Dog 6">
+            <p>Age: 2 years</p>
+            <button class="adopt-btn" onclick="showForm(6)">Adopt</button>
+            <div class="form-container" id="form6">
+                <input type="text" placeholder="Enter your name" id="name6"><br>
+                <input type="text" placeholder="Enter your address" id="address6"><br>
+                <button onclick="submitForm(6)">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dogs Adopted Counter -->
+    <div class="adopted-count-container">
+        <div class="dog">
+            <img src="AdoptedDog.jpg" alt="Dogadopt">
+        </div>
+        <h3>Number of Dogs Adopted: <span id="adopted-count">0</span></h3>
+    </div>
+
+    <div class="bottom-box">
+        <div class="bottom-container">
+            <button id="home" class="bottom-btn">Home</button>
+            <button id="donate" class="bottom-btn">Donate</button>
+            <button id="adopt" class="bottom-btn">Adopt</button>
+            <button id="upload" class="bottom-btn">Upload</button>
+        </div>
+    </div>
+
+    <script>
+        // Load the adopted count from localStorage
+        let adoptedCount = localStorage.getItem('adoptedCount') ? parseInt(localStorage.getItem('adoptedCount')) : 0;
+        document.getElementById('adopted-count').innerText = adoptedCount;
+
+        function showForm(dogId) {
+            document.getElementById('dog' + dogId).classList.toggle('expanded');
+            document.getElementById('form' + dogId).style.display = 'block';
+        }
+
+        function submitForm(dogId) {
+            var name = document.getElementById('name' + dogId).value;
+            var address = document.getElementById('address' + dogId).value;
+            if(name && address) {
+                alert('Thank you for adopting! Name: ' + name + ', Address: ' + address);
+                alert("Your order will reach soon!");
+                document.getElementById('form' + dogId).style.display = 'none';
+
+                // Increase the adopted count
+                adoptedCount++;
+                document.getElementById('adopted-count').innerText = adoptedCount;
+                localStorage.setItem('adoptedCount', adoptedCount); // Store the count
+            } else {
+                alert('Please fill out both fields.');
+            }
+        }
+
+        document.getElementById('upload').addEventListener('click', function() {
+            window.location.href = 'Dogweb.html'; 
+        });
+
+        document.getElementById('donate').addEventListener('click', function() {
+            window.location.href = 'donationpage.html'; 
+        });
+
+        document.getElementById('home').addEventListener('click', function() {
+            window.location.href = 'home_page.html'; 
+        });
+    </script>
+
+</body>
+</html>

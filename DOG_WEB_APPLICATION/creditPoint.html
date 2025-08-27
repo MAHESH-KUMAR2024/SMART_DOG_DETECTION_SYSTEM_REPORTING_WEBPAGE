@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Points to Coupon Converter</title>
+    <link rel="stylesheet" href="credit.css">
+
+
+</head>
+<body>
+    <div class="bottom-box">
+        <div class="bottom-container">
+            <button id="home"class="bottom-btn">Home</button>
+            <button id="donate" class="bottom-btn">Donate</button>
+            <button id="adopt" class="bottom-btn">Adopt</button>
+            <button id="upload" class="bottom-btn">Upload</button>
+            
+        </div>
+    </div>
+    <style>
+       
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5; 
+    font-family: Arial, sans-serif;
+    margin-top: 50px;
+}
+
+
+    </style>
+
+    <div class="credit-count-container">
+        <h3>Your credit points: <span id="credit-count">0</span></h3>
+    </div>
+    <div class="container">
+    
+        <div class="coupons" id="couponContainer"></div>
+      </div>
+      <script>
+        // Function to get current credit points from localStorage
+        function getCreditPoints() {
+            return localStorage.getItem('creditCount') ? parseInt(localStorage.getItem('creditCount')) : 0;
+        }
+        function updateCreditPoints() {
+            document.getElementById('credit-count').innerText = getCreditPoints();
+        }
+        function redeemCoupon(couponPoints, companyName) {
+            let currentPoints = getCreditPoints();
+            if (currentPoints < couponPoints) {
+                alert('Not enough points to redeem this coupon.');
+                return;
+            }
+            currentPoints -= couponPoints;
+            localStorage.setItem('creditCount', currentPoints);
+            updateCreditPoints();
+            alert(`Coupon redeemed for ${couponPoints} points from ${companyName}!`);
+            
+        }
+
+        // Coupon data (with values & images)
+        const coupons = [
+            { value: 100, img: 'ajio.jpg' ,name:'Ajio'},
+            { value: 150, img: 'darling.jpg',name:'Darling' },
+            { value: 200, img: 'E:/PROJECT_MAK/filpcart.jpg',name:'Flipkart' },
+            { value: 250, img: 'E:/PROJECT_MAK/jiomarkert.jpg',name:'Jiomart' },
+            { value: 300, img: 'meesho.jpg',name:'Meesho' },
+            { value: 350, img: 'myntra.jpg',name:'Myntra' },
+            { value: 400, img: 'WhatsApp Image 2025-02-21 at 12.16.53_8b0aaa37.jpg',name:'Disnep' },
+            { value: 450, img: 'shopsy.jpg',name:'Shopsy' },
+            { value: 500, img: 'snapdeal.jpg',name:'Snapdeal' },
+            { value: 550, img: 'tata.jpg',name:'Tata' }
+        ];
+
+        // Function to display coupons dynamically
+        function displayCoupons() {
+            const container = document.getElementById('couponContainer');
+            container.innerHTML = '';
+            coupons.forEach((coupon, index) => {
+                const couponElement = document.createElement('div');
+                couponElement.className = 'coupon';
+                couponElement.innerHTML = `
+                    <img src="${coupon.img}" alt="Coupon ${index + 1}">
+                    <div class="points">-${coupon.value} pts</div>
+                    <button class="redeem-btn" onclick="redeemCoupon(${coupon.value}, '${coupon.name}')">Redeem</button>
+                `;
+                container.appendChild(couponElement);
+            });
+        }
+        updateCreditPoints();
+        displayCoupons();
+        setInterval(updateCreditPoints, 1000);
+
+        document.getElementById('donate').addEventListener('click', function() {
+            window.location.href = 'donationpage.html'; 
+        });
+
+        document.getElementById('adopt').addEventListener('click', function() {
+            window.location.href = 'adopt.html'; 
+        });
+        document.getElementById('home').addEventListener('click', function() {
+            window.location.href = 'home_page.html'; 
+        });
+        document.getElementById('upload').addEventListener('click', function() {
+            window.location.href = 'Dogweb.html'; 
+        });
+    </script>
+</body>
+</html>

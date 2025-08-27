@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog donation</title>
+    <link rel="stylesheet" href="donationstyle.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+</head>
+<body>
+    <style>
+        body {
+            background-image: url('file:///C:/Users/Mahes/Desktop/SKCET DOC/dogdonate-Photoroom.png');
+            
+        }
+    </style>
+
+    <div class="container">
+        <p class="text1"><span>Donate for dogs</span></p>
+        <p class="text2"><span>"Your kindness can give food, shelter, and hope to dogs in need."</span></p>
+    </div>
+    <div class="zz">
+         <div class="value">
+            <button class="money" draggable="true" id="btn100">Rs.100</button>
+            <button class="money" draggable="true" id="btn300">Rs.300</button>
+            <button class="money" draggable="true" id="btn500">Rs.500</button>
+            <button class="money" draggable="true" id="btn800">Rs.800</button>
+            <button class="money" draggable="true" id="btn1000">Rs.1000</button>
+            <button class="money" draggable="true" id="btn1500">Rs.1500</button>
+         </div>
+
+         <input type="text" id="manualAmount" placeholder="Enter amount or drag and drop" />
+
+         <div class="credit-count-container">
+            <h3>Your credit points: <span id="credit-count">0</span></h3>
+        </div>
+
+         <div class="input">
+            <p style="color: blue">Enter your name</p>
+            <input type="text" name="" id="" placeholder="Enter your name">
+            <p style="color: blue">Email</p>
+            <input type="text" placeholder="Enter your email">
+            <p style="color: blue">TransactionID</p>
+            <input type="text" placeholder="Enter your TransactionID">
+            <p style="color: blue">Enter your address</p> 
+            <input type="text" placeholder="Enter your address">
+         </div>
+
+         <p>Make this donation as a tribute to someone special  </p>
+         <button type="button" id="submitBtn">Donate</button>
+    </div>
+
+
+    <div class="bottom-box">
+        <div class="bottom-container">
+            
+            <button id="home" class="bottom-btn">Home</button>
+            <button id="donate" class="bottom-btn">Donate</button>
+            <button id="adopt" class="bottom-btn">Adopt</button>
+            <button id="upload" class="bottom-btn">Upload</button>
+        </div>
+    </div>
+
+    <script>
+        const moneyButtons = document.querySelectorAll('.money');
+        const dropArea = document.getElementById('manualAmount');
+        const submitButton = document.getElementById('submitBtn');
+
+        submitButton.addEventListener('click', pop);
+
+        moneyButtons.forEach(button => {
+            button.addEventListener('dragstart', dragStart);
+        });
+
+        dropArea.addEventListener('dragover', dragOver);
+        dropArea.addEventListener('drop', drop);
+
+        function dragStart(event) {
+            event.dataTransfer.setData('text', event.target.innerText);
+        }
+
+        function dragOver(event) {
+            event.preventDefault();
+        }
+
+        function drop(event) {
+            event.preventDefault();
+            const amount = event.dataTransfer.getData('text');
+            dropArea.value = amount;
+        }
+
+        function pop() {
+            alert("Submitted successfully!");
+            
+        }
+
+        document.getElementById('upload').addEventListener('click', function() {
+            window.location.href = 'Dogweb.html'; 
+        });
+
+        document.getElementById('adopt').addEventListener('click', function() {
+            window.location.href = 'adopt.html'; 
+        });
+        document.getElementById('home').addEventListener('click', function() {
+            window.location.href = 'home_page.html'; 
+        });
+
+
+
+        const submitBtn = document.getElementById('submitBtn');
+    submitButton.addEventListener('click', handleSubmit);
+
+    function handleSubmit() {
+        // Get all input values
+        const name = document.querySelector("input[placeholder='Enter your name']").value;
+        const email = document.querySelector("input[placeholder='Enter your email']").value;
+        const transactionID = document.querySelector("input[placeholder='Enter your TransactionID']").value;
+        const address = document.querySelector("input[placeholder='Enter your address']").value;
+        const amount = document.getElementById('manualAmount').value;
+
+        if (!name || !email || !transactionID || !address || !amount) {
+            alert("Please fill in all details before submitting.");
+            return;
+        }
+
+        // Create an Excel file
+        const data = [
+            ["Name", "Email", "Transaction ID", "Address", "Amount"],
+            [name, email, transactionID, address, amount]
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(data);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Donation Details");
+
+        // Convert to Excel file
+        const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        const excelBlob = new Blob([excelBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        const fileName = `Donation_${Date.now()}.xlsx`;
+
+        // Show confirmation popup
+        const userChoice = confirm("Submitted successfully! Do you want to download a copy of your donation details?");
+        
+        if (userChoice) {
+            // Create a download link
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(excelBlob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+
+
+    function updateCreditPoints() {
+            let creditCount = localStorage.getItem('creditCount') ? parseInt(localStorage.getItem('creditCount')) : 0;
+            document.getElementById('credit-count').innerText = creditCount;
+        }
+
+        // Update credit points on page load
+        updateCreditPoints();
+
+        // Keep checking for changes in localStorage every second (real-time updates)
+        setInterval(updateCreditPoints, 1000);
+
+        // Function to update credit points dynamically
+function updateCreditPoints() {
+    let creditCount = localStorage.getItem('creditCount') ? parseInt(localStorage.getItem('creditCount')) : 0;
+    document.getElementById('credit-count').innerText = creditCount;
+}
+
+// Update credit points on page load
+updateCreditPoints();
+
+// Keep checking for changes in localStorage every second (real-time updates)
+setInterval(updateCreditPoints, 1000);
+
+
+        // Function to update credit points dynamically
+function updateCreditPoints() {
+    let creditCount = localStorage.getItem('creditCount') ? parseInt(localStorage.getItem('creditCount')) : 0;
+    document.getElementById('credit-count').innerText = creditCount;
+}
+
+// Function to increase credit points when donating
+function increaseCredit() {
+    let creditCount = localStorage.getItem('creditCount') ? parseInt(localStorage.getItem('creditCount')) : 0;
+    creditCount += 5; // Increase by 5 points
+    localStorage.setItem('creditCount', creditCount); // Store in localStorage
+    updateCreditPoints(); // Update display
+}
+
+// Modify the submit function to increase credit points
+function pop() {
+    alert("Submitted successfully!");
+    increaseCredit(); // Call function to increase credit points
+}
+
+// Update credit points on page load
+updateCreditPoints();
+
+// Keep checking for changes in localStorage every second (real-time updates)
+setInterval(updateCreditPoints, 1000);
+
+// Event Listener for Donate Button
+document.getElementById('submitBtn').addEventListener('click', pop);
+
+    </script>
+</body>
+</html>

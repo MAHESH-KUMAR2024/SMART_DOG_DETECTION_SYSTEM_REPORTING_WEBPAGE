@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #c2cdf7, #9ee3dc);
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            width: 360px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .input-group i {
+            margin-right: 10px;
+            color: #555;
+        }
+        .input-group input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 1em;
+        }
+        .forgot-password {
+            text-align: right;
+            font-size: 0.9em;
+        }
+        .forgot-password a {
+            text-decoration: none;
+            color: #007bff;
+            cursor: pointer;
+        }
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- Login Form -->
+    <div class="container" id="login-container">
+        <h2>Login</h2>
+        <form id="login-form">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="forgot-password">
+                <a id="forgot-link">Forgot Password?</a>
+            </div>
+            <button id="login" type="submit" class="btn">Login</button>
+        </form>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div class="container hidden" id="forgot-container">
+        <h2>Reset Password</h2>
+        <form id="forgot-form">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Enter your Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="new-password" name="new-password" placeholder="Create New Password" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit" class="btn">Reset Password</button>
+            <button type="button" class="btn" id="back-to-login">Back to Login</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('forgot-link').addEventListener('click', function() {
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('forgot-container').classList.remove('hidden');
+        });
+
+        document.getElementById('back-to-login').addEventListener('click', function() {
+            document.getElementById('forgot-container').classList.add('hidden');
+            document.getElementById('login-container').classList.remove('hidden');
+        });
+
+        document.getElementById('forgot-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let newPassword = document.getElementById('new-password').value;
+            let confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (newPassword !== confirmPassword) {
+                alert("Passwords do not match!");
+            } else {
+                alert("Password reset successfully!");
+                document.getElementById('forgot-container').classList.add('hidden');
+                document.getElementById('login-container').classList.remove('hidden');
+            }
+        });
+
+
+        document.getElementById('login').addEventListener('click', function() {
+            window.location.href = 'home_page.html'; 
+        });
+
+    </script>
+
+</body>
+</html>

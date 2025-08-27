@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Points to Coupon Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      margin: 20px auto;
+      min-height: 90vh;
+    }
+
+    .total-points {
+      background-color: #00879E;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .coupons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .coupon {
+      background-color: #FFF2F2;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      cursor: pointer;
+      padding: 10px;
+      height: 200px;
+    }
+
+    .coupon img {
+      width: 80%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .coupon .points {
+      background-color: #A9B5DF;
+      padding: 5px;
+      border-radius: 5px;
+      width: 80%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="total-points">
+      Total Points: <span id="points">1000</span>
+    </div>
+
+    <div class="coupons" id="couponContainer"></div>
+  </div>
+
+  <script>
+    let points = 1000;
+    const coupons = [
+      { value: 100, img: 'ajio.jpg' },
+      { value: 150, img: 'darling.jpg' },
+      { value: 200, img: 'filpcart.jpg' },
+      { value: 250, img: 'jiomarkert.jpg' },
+      { value: 300, img: 'meesho.jpg' },
+      { value: 350, img: 'myntra.jpg' },
+      { value: 400, img: 'WhatsApp Image 2025-02-21 at 12.16.53_8b0aaa37.jpg' },
+      { value: 450, img: 'shopsy.jpg' },
+      { value: 500, img: 'snapdeal.jpg' },
+      { value: 550, img: 'tata.jpg' }
+    ];
+
+    function displayCoupons() {
+      const container = document.getElementById('couponContainer');
+      container.innerHTML = '';
+      coupons.forEach((coupon, index) => {
+        const couponElement = document.createElement('div');
+        couponElement.className = 'coupon';
+        couponElement.onclick = () => redeemCoupon(coupon.value);
+        couponElement.innerHTML = `
+          <img src="${coupon.img}" alt="Coupon ${index + 1}">
+          <div class="points">-${coupon.value} pts</div>
+        `;
+        container.appendChild(couponElement);
+      });
+    }
+
+    function redeemCoupon(couponPoints) {
+      if (points < couponPoints) {
+        alert('Not enough points to redeem this coupon.');
+        return;
+      }
+      points -= couponPoints;
+      document.getElementById('points').textContent = points;
+      alert(`Coupon redeemed for ${couponPoints} points!`);
+    }
+
+    // Initialize coupons display
+    displayCoupons();
+  </script>
+</body>
+</html>
